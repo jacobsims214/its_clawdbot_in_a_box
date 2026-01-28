@@ -1,0 +1,26 @@
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# Docker volumes (if mounted locally)
+data/
+workspace/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (if doing local dev)
+node_modules/

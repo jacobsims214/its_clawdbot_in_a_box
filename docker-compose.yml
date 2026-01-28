@@ -1,0 +1,25 @@
+# Clawdbot Docker Compose
+# 
+# 1. Add your API key: echo "ANTHROPIC_API_KEY=sk-ant-xxx" > .env
+# 2. Run: docker compose up -d
+# 3. Open: http://localhost:18789
+#
+# Optional: Add CLAWDBOT_GATEWAY_TOKEN to .env for auth
+
+services:
+  clawdbot:
+    build: .
+    container_name: clawdbot
+    ports:
+      - "18789:18789"
+    volumes:
+      - clawdbot-data:/root/.clawdbot
+    environment:
+      # Anthropic API key - get at https://console.anthropic.com/
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      # Gateway token for auth (auto-generated if not set)
+      - CLAWDBOT_GATEWAY_TOKEN=${CLAWDBOT_GATEWAY_TOKEN:-clawdbot-local-dev}
+    restart: unless-stopped
+
+volumes:
+  clawdbot-data:
